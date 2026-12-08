@@ -76,6 +76,9 @@ CANNED = {
 
 
 def main():
+    # The real agy writes UTF-8 whatever the console code page is.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     argv = sys.argv[1:]
     Path("argv.json").write_text(json.dumps(argv), encoding="utf-8")
     if any(a.startswith("--print=") for a in argv):
